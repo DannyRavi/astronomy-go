@@ -1,0 +1,22 @@
+Astronomy Engine
+===============
+
+Astronomy Engine was created by Don Cross <cosinekitty@gmail.com>.
+Copyright (c) 2019-2023 Don Cross.
+
+The Go implementation in this repository originated from the Go port developed
+in the upstream Astronomy Engine repository:
+
+  * initial Go work by Danny Ra (DannyRavi) and Don Cross in 2023;
+  * further development by Don Cross in the upstream `golang` branch;
+  * completion, tests, benchmarks, examples, and standalone packaging by
+    Danny Ra (DannyRavi) in 2026, developed in collaboration with Don Cross
+    and submitted upstream as PR #412.
+
+Copyright (c) 2023, 2026 Danny Ra <danykhosravi@gmail.com>
+for the contributions made by Danny Ra.
+
+This project is distributed under the MIT License. See LICENSE.
+
+Upstream project: https://github.com/cosinekitty/astronomy
+Upstream contribution: https://github.com/cosinekitty/astronomy/pull/412
