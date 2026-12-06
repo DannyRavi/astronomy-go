@@ -165,7 +165,7 @@ func TestFrameRotations(t *testing.T) {
 func TestEqjGalJpl(t *testing.T) {
 	// Compare EQJ -> GAL rotation against JPL Horizons reference data,
 	// exactly as ctest.c Test_EQJ_GAL_JPL does.
-	const filename = "../../generate/galactic/mars.txt"
+	const filename = "testdata/galactic/mars.txt"
 	const thresholdArcsec = 23.0
 	file, err := os.Open(filename)
 	if err != nil {

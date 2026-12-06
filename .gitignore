@@ -1,0 +1,15 @@
+# Go build and test artifacts
+/bin/
+/dist/
+*.test
+*.prof
+coverage.out
+
+# Local workspace files
+go.work
+go.work.sum
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store

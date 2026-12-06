@@ -104,7 +104,7 @@ func float(s string) float64 {
 }
 
 func TestAtmosphere(t *testing.T) {
-	const filename = "../../generate/riseset/atmosphere.csv"
+	const filename = "testdata/riseset/atmosphere.csv"
 	const tolerance = 8.8e-11
 	file, err := os.Open(filename)
 	if err != nil {

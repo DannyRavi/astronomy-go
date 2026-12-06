@@ -1,3 +1,3 @@
-module github.com/cosinekitty/astronomy/source/golang
+module github.com/DannyRavi/astronomy-go
 
 go 1.27

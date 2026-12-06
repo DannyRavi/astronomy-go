@@ -2,14 +2,15 @@
 # Runs all Go demos to verify they work correctly, printing each demo's output.
 Fail()
 {
-    echo "FATAL(demo/golang/demotest): $1"
+    echo "FATAL(examples/demotest): $1"
     exit 1
 }
 
 cd "$(dirname "$0")" || exit 1
 
 BIN=/tmp/astronomy-demo/demobin
-go build -o "$BIN" ./... || Fail "Error building Go demos."
+mkdir -p "$(dirname "$BIN")"
+go build -o "$BIN" . || Fail "Error building Go demos."
 trap 'rm -f "$BIN"' EXIT
 
 TestDemo()
