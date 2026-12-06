@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/DannyRavi/astronomy-go"
+	"github.com/DannyRavi/astronomy-go/astronomy"
 )
 
 const usage = `Usage: %s <demo> [args...]

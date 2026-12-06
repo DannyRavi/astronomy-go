@@ -18,6 +18,8 @@ preserved, what was removed, and how the result was verified.
   27 authored by Danny Ra (committed under the names `Danny`, `danny`, and
   `Danny Ra`, all with the same email).
 - **Module path:** `github.com/DannyRavi/astronomy-go`.
+- **Package import path:** `github.com/DannyRavi/astronomy-go/astronomy`.
+- **Package directory:** `astronomy/`.
 - **Go directive:** `go 1.27`.
 - **License:** the original MIT license is preserved verbatim.
 
@@ -95,27 +97,53 @@ affect the source repository.
 
 ### Path mapping
 
-| Source path | Destination path |
-|-------------|------------------|
-| `source/golang/astronomy.go` | `astronomy.go` |
-| `source/golang/astronomy_*_test.go` | `astronomy_*_test.go` |
-| `source/golang/README.md` | `README.md` (later rewritten) |
-| `source/golang/go.mod` | `go.mod` (later updated) |
-| `source/golang/go_logo.svg` | removed (unused) |
-| `demo/golang/` | `examples/` |
-| `generate/galactic/mars.txt` | `testdata/galactic/mars.txt` (copied, see below) |
-| `generate/riseset/atmosphere.csv` | `testdata/riseset/atmosphere.csv` (copied) |
-| root `LICENSE` | `LICENSE` (copied) |
+The initial extraction flattened the library to the repository root. A
+follow-up layout commit then moved the package, its tests, and its test data
+into `astronomy/`, so that no `_test.go` files sit in the repository root.
+The table shows both stages.
+
+| Source path | Initial extraction | Current path |
+|-------------|--------------------|--------------|
+| `source/golang/astronomy.go` | `astronomy.go` | `astronomy/astronomy.go` |
+| `source/golang/astronomy_*_test.go` | `astronomy_*_test.go` | `astronomy/astronomy_*_test.go` |
+| `source/golang/README.md` | `README.md` (rewritten) | `README.md` (rewritten) |
+| `source/golang/go.mod` | `go.mod` (updated) | `go.mod` (updated) |
+| `source/golang/go_logo.svg` | removed (unused) | removed (unused) |
+| `demo/golang/` | `examples/` | `examples/` |
+| `generate/galactic/mars.txt` | `testdata/galactic/mars.txt` (copied) | `astronomy/testdata/galactic/mars.txt` |
+| `generate/riseset/atmosphere.csv` | `testdata/riseset/atmosphere.csv` (copied) | `astronomy/testdata/riseset/atmosphere.csv` |
+| root `LICENSE` | `LICENSE` (copied) | `LICENSE` (copied) |
 
 The two test fixtures and the license were not part of the Go subdirectory in
 the source history, so they were added in the migration commit rather than
 being included in the path filter. Their contents are byte-for-byte identical
 to the source files.
 
+### Layout adjustment
+
+The package and its tests were moved into `astronomy/` in a separate commit
+after the initial extraction. This satisfies the requirement to keep
+`*_test.go` files out of the repository root without rewriting the tests.
+
+Go requires test files that access unexported identifiers to be compiled in
+the same directory as the package. The 19 test files are in `package astronomy`
+and routinely use unexported helpers such as `calcVsopPosVel`, `nutation`,
+`terra`, `vsop`, and `etilt`. Moving the tests away from the package would have
+required converting them to black-box tests against the public API, which would
+have dropped internal coverage. Instead, the implementation, the tests, and
+`testdata/` moved together. **No test file content changed.**
+
+The module path is unchanged. Only the package import path changes:
+
+```go
+import "github.com/DannyRavi/astronomy-go/astronomy"
+```
+
 ### History preservation
 
 The extraction preserved 44 commits in a linear history; the standalone
-packaging adds two migration commits on top of them. Author and committer
+packaging adds two migration commits on top of them, followed by a layout
+commit that moves the package and tests into `astronomy/`. Author and committer
 names, email addresses, dates, and commit messages were preserved. Commit SHAs
 necessarily changed because paths were rewritten; the mapping from original to
 rewritten SHAs is recorded in [commit-map.tsv](commit-map.tsv).
@@ -140,7 +168,7 @@ Removed or not carried over:
 - `source/c`, `source/csharp`, `source/js`, `source/kotlin`, `source/python`
   and the corresponding `demo/` directories.
 - The C code generator and all files under `generate/` apart from the two
-  test fixtures copied to `testdata/`.
+  test fixtures copied to `astronomy/testdata/`.
 - `generate/gorun`, `generate/unit_test_golang`, and other language-specific
   build and test scripts.
 - `demo/golang/benchmark` and `demo/golang/compare_output`, which invoked a C
@@ -153,10 +181,11 @@ Removed or not carried over:
 
 Retained:
 
-- The complete Go implementation in `astronomy.go`.
-- The complete Go test suite and benchmarks (`astronomy_*_test.go`).
-- The Go examples, converted to import the new module path.
-- The required test fixtures under `testdata/`.
+- The complete Go implementation in `astronomy/astronomy.go`.
+- The complete Go test suite and benchmarks in `astronomy/astronomy_*_test.go`.
+- The Go examples, converted to import
+  `github.com/DannyRavi/astronomy-go/astronomy`.
+- The required test fixtures under `astronomy/testdata/`.
 - The original MIT `LICENSE` and contributor attribution.
 - Relevant Git history.
 - Go documentation, rewritten for the standalone repository.
@@ -167,12 +196,13 @@ Two data files are required by tests. Both were copied unchanged:
 
 | File | Source | SHA-256 |
 |------|--------|---------|
-| `testdata/galactic/mars.txt` | `generate/galactic/mars.txt` | `c3c079963ab289eec9d44a43e2ef41269bfde1b5665558365ed86c40202fc1cd` |
-| `testdata/riseset/atmosphere.csv` | `generate/riseset/atmosphere.csv` | `0a786a119c765299cf78ce1263c43ee3224eb4389ce72e34a73893c539954e69` |
+| `astronomy/testdata/galactic/mars.txt` | `generate/galactic/mars.txt` | `c3c079963ab289eec9d44a43e2ef41269bfde1b5665558365ed86c40202fc1cd` |
+| `astronomy/testdata/riseset/atmosphere.csv` | `generate/riseset/atmosphere.csv` | `0a786a119c765299cf78ce1263c43ee3224eb4389ce72e34a73893c539954e69` |
 
 `mars.txt` is JPL Horizons reference data for the EQJ/GAL rotation test.
 `atmosphere.csv` was added upstream in commit `9a0151d9` for the atmosphere
-unit tests. See [testdata/README.md](../testdata/README.md).
+unit tests. See
+[astronomy/testdata/README.md](../astronomy/testdata/README.md).
 
 The test suite no longer depends on any other programming language. Comments
 in a few tests still say "Reference from the C implementation"; these are
@@ -183,8 +213,12 @@ provenance notes for the expected values, not runtime dependencies.
 - Module path changed from
   `github.com/cosinekitty/astronomy/source/golang` to
   `github.com/DannyRavi/astronomy-go`.
-- The package remains a single `astronomy` package at the repository root.
-- Imports in the examples were updated to the new module path.
+- The package is a single `astronomy` package in the `astronomy/`
+  subdirectory. The module root contains project documentation and the
+  `examples` package.
+- The package import path is
+  `github.com/DannyRavi/astronomy-go/astronomy`.
+- Imports in the examples were updated to the package path.
 - The `go` directive remains `1.27`, the version selected in the source work.
   It was not upgraded or downgraded during migration.
 - There are no third-party dependencies. `go list -m all` prints only the
@@ -202,14 +236,16 @@ The standalone repository was checked with Go 1.27.1 on linux/amd64:
 | `go test -count=1 ./...` | pass |
 | `go test -race -count=1 ./...` | pass |
 | `CGO_ENABLED=0 go test -count=1 ./...` | pass |
+| `go list ./...` | `.../astronomy`, `.../examples` |
 | `go list -m all` | only `github.com/DannyRavi/astronomy-go` |
 | `./examples/demotest` | all demos run successfully |
 | `go test -run '^$' -bench . -benchmem` | benchmarks run successfully |
 
 An external module was also created in a temporary directory with a `replace`
-directive pointing at this repository; it imported the package, built, and ran
-a calculation successfully. Actual `go get` from the public proxy will work
-after the repository is published and tagged.
+directive pointing at this repository; it imported
+`github.com/DannyRavi/astronomy-go/astronomy`, built, and ran a calculation
+successfully. Actual `go get` from the public proxy will work after the
+repository is published and tagged.
 
 ## License and attribution
 
@@ -263,7 +299,7 @@ first version is `v0.1.0`. The proposed release procedure is:
 
 7. Create the GitHub release from the tag using the `CHANGELOG.md` entry.
 8. Confirm the package appears at
-   <https://pkg.go.dev/github.com/DannyRavi/astronomy-go>.
+   <https://pkg.go.dev/github.com/DannyRavi/astronomy-go/astronomy>.
 
 Do not reuse any upstream Astronomy Engine tags. This repository starts its own
 version sequence at `v0.1.0`.

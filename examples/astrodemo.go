@@ -5,7 +5,7 @@ import (
 	"math"
 	"strconv"
 
-	"github.com/DannyRavi/astronomy-go"
+	"github.com/DannyRavi/astronomy-go/astronomy"
 )
 
 // printTime formats an AstroTime as a UTC string with whole seconds and a

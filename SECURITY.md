@@ -33,7 +33,7 @@ the issue publicly.
 
 The library performs astronomical calculations locally. It does not open
 network connections, read runtime data files, or execute external programs.
-The files under `testdata/` are used only by the test suite.
+The files under `astronomy/testdata/` are used only by the test suite.
 
 Reports about the upstream multi-language Astronomy Engine project, or about
 other language implementations, should be directed to the upstream project.

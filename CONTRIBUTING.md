@@ -11,6 +11,10 @@ Please keep that relationship in mind when proposing changes.
 - Go 1.27 or newer.
 - No C compiler, Python, Node.js, or other language runtime is required.
 
+The library package lives in [`astronomy/`](astronomy/). Its tests are in the
+same directory because they exercise unexported implementation details; keep
+new tests for the package there.
+
 ## Development workflow
 
 1. Fork the repository and create a focused branch.
@@ -47,7 +51,7 @@ Please keep that relationship in mind when proposing changes.
 - **Document exported identifiers.** New public API must have Go doc comments.
 - **Keep tests self-contained.** Tests must not require C, Python, network
   access, or data outside the repository. Add any required data under
-  `testdata/` with a note about its provenance.
+  `astronomy/testdata/` with a note about its provenance.
 - **Format and vet.** All Go files must be `gofmt`-clean and pass `go vet`.
 
 ## Attribution and licensing

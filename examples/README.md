@@ -4,8 +4,10 @@ Runnable examples for the [Astronomy Engine for Go](../README.md) library.
 They are pure Go, use only the standard library, and need no C compiler or
 other language runtime.
 
-The examples are part of the main Go module, so they are built and vetted by
-`go build ./...`, `go vet ./...`, and `go test ./...` from the repository root.
+The examples import the library package as
+`github.com/DannyRavi/astronomy-go/astronomy`. They are part of the main Go
+module, so they are built and vetted by `go build ./...`, `go vet ./...`, and
+`go test ./...` from the repository root.
 
 ## Building and running
 
@@ -65,9 +67,9 @@ exits with a nonzero status if any demo fails:
 
 ## Benchmarks
 
-The library benchmarks live in the main package:
-[`astronomy_bench_test.go`](../astronomy_bench_test.go). Run them from the
-repository root:
+The library benchmarks live in the `astronomy` package:
+[`astronomy/astronomy_bench_test.go`](../astronomy/astronomy_bench_test.go).
+Run them from the repository root:
 
 ```bash
 go test -run '^$' -bench . -benchmem

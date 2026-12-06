@@ -1,6 +1,6 @@
 # Astronomy Engine for Go
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/DannyRavi/astronomy-go.svg)](https://pkg.go.dev/github.com/DannyRavi/astronomy-go)
+[![Go Reference](https://pkg.go.dev/badge/github.com/DannyRavi/astronomy-go/astronomy.svg)](https://pkg.go.dev/github.com/DannyRavi/astronomy-go/astronomy)
 [![Go](https://github.com/DannyRavi/astronomy-go/actions/workflows/go.yml/badge.svg)](https://github.com/DannyRavi/astronomy-go/actions/workflows/go.yml)
 
 An independently maintained, pure-Go library for astronomical calculations,
@@ -102,13 +102,15 @@ completion.
 ## Installation
 
 ```bash
-go get github.com/DannyRavi/astronomy-go
+go get github.com/DannyRavi/astronomy-go/astronomy
 ```
 
-The package name is `astronomy`:
+The module root contains the examples and project documentation; the library
+itself is the `astronomy` package in the `astronomy/` subdirectory. The package
+name is `astronomy`:
 
 ```go
-import "github.com/DannyRavi/astronomy-go"
+import "github.com/DannyRavi/astronomy-go/astronomy"
 ```
 
 Until the first tagged release is published, you can point a `replace`
@@ -129,7 +131,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/DannyRavi/astronomy-go"
+	"github.com/DannyRavi/astronomy-go/astronomy"
 )
 
 func main() {
@@ -199,16 +201,16 @@ formatting.
 
 ## API documentation
 
-- [pkg.go.dev reference](https://pkg.go.dev/github.com/DannyRavi/astronomy-go)
-- Local documentation: `go doc github.com/DannyRavi/astronomy-go`
+- [pkg.go.dev reference](https://pkg.go.dev/github.com/DannyRavi/astronomy-go/astronomy)
+- Local documentation: `go doc github.com/DannyRavi/astronomy-go/astronomy`
 - The package and every exported identifier are documented with Go doc
-  comments in [astronomy.go](astronomy.go).
+  comments in [astronomy/astronomy.go](astronomy/astronomy.go).
 
 ## Testing
 
 The test suite is self-contained. It uses reference constants and two data
-files under [testdata/](testdata/); it does **not** invoke C, Python, or any
-other language implementation.
+files under [astronomy/testdata/](astronomy/testdata/); it does **not** invoke
+C, Python, or any other language implementation.
 
 ```bash
 go test ./...
@@ -228,7 +230,8 @@ observer calculations, gravity simulation, and more.
 go test -run '^$' -bench . -benchmem
 ```
 
-The benchmarks in [astronomy_bench_test.go](astronomy_bench_test.go) cover
+The benchmarks in
+[astronomy/astronomy_bench_test.go](astronomy/astronomy_bench_test.go) cover
 geocentric Moon positions and states, heliocentric and geocentric planet
 vectors, Moon phase and rise/set searches, seasons, and Jupiter moons. Results
 are machine-dependent.
@@ -258,10 +261,11 @@ See [examples/README.md](examples/README.md) for the full list.
 
 ```text
 .
-├── astronomy.go              # the complete library
-├── astronomy_*_test.go       # unit tests and benchmarks
+├── astronomy/
+│   ├── astronomy.go          # the complete library
+│   ├── astronomy_*_test.go   # unit tests and benchmarks
+│   └── testdata/             # data required by two unit tests
 ├── examples/                 # runnable Go examples
-├── testdata/                 # data required by two unit tests
 ├── docs/migration.md         # extraction and history provenance
 ├── .github/workflows/go.yml  # Go-only CI
 ├── LICENSE                   # MIT license, preserved from upstream
@@ -287,7 +291,8 @@ agreements:
 
 These are historical cross-language checks, not requirements for running the
 standalone tests. The standalone suite embeds its reference values and uses
-JPL Horizons and upstream test data under [testdata/](testdata/).
+JPL Horizons and upstream test data under
+[astronomy/testdata/](astronomy/testdata/).
 
 ## Contributing
 

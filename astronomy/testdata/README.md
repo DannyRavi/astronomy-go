@@ -9,7 +9,7 @@ runtime is needed to use them.
 
 JPL Horizons reference data containing equatorial J2000 (EQJ) and galactic
 (GAL) coordinates for Mars. It is used by `TestEqjGalJpl` in
-`astronomy_body_test.go`.
+`../astronomy_body_test.go`.
 
 - Original upstream path: `generate/galactic/mars.txt`
 - Data source: [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
@@ -18,12 +18,12 @@ JPL Horizons reference data containing equatorial J2000 (EQJ) and galactic
 ## `riseset/atmosphere.csv`
 
 Reference values for the `Atmosphere` function. It is used by `TestAtmosphere`
-in `astronomy_test.go`.
+in `../astronomy_test.go`.
 
 - Original upstream path: `generate/riseset/atmosphere.csv`
 - Added upstream in commit `9a0151d9` ("C: Added unit tests for Atmosphere function")
 - SHA-256: `0a786a119c765299cf78ce1263c43ee3224eb4389ce72e34a73893c539954e69`
 
-These files remain under the repository's [MIT License](../LICENSE). The
+These files remain under the repository's [MIT License](../../LICENSE). The
 underlying observations and reference values come from the public sources
 identified above.
