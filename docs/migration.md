@@ -18,8 +18,11 @@ preserved, what was removed, and how the result was verified.
   27 authored by Danny Ra (committed under the names `Danny`, `danny`, and
   `Danny Ra`, all with the same email).
 - **Module path:** `github.com/DannyRavi/astronomy-go`.
-- **Package import path:** `github.com/DannyRavi/astronomy-go/astronomy`.
-- **Package directory:** `astronomy/`.
+- **Published `v0.1.0`:** annotated tag on `origin` at
+  `e1c1eb52f456a30a5dfc1caf1e8def6a269ce650` (package at the module root).
+- **Prepared `v0.2.0`:** the current branch; package at
+  `github.com/DannyRavi/astronomy-go/astronomy` (breaking import-path change).
+- **Package directory:** `astronomy/` for `v0.2.0`.
 - **Go directive:** `go 1.27`.
 - **License:** the original MIT license is preserved verbatim.
 
@@ -139,6 +142,11 @@ The module path is unchanged. Only the package import path changes:
 import "github.com/DannyRavi/astronomy-go/astronomy"
 ```
 
+This is a breaking import-path change relative to the published `v0.1.0`,
+which imported the package from the module root. The layout change is
+therefore prepared for **`v0.2.0`**, not as a patch release. The `v0.1.0` tag
+is left untouched.
+
 ### History preservation
 
 The extraction preserved 44 commits in a linear history; the standalone
@@ -214,10 +222,12 @@ provenance notes for the expected values, not runtime dependencies.
   `github.com/cosinekitty/astronomy/source/golang` to
   `github.com/DannyRavi/astronomy-go`.
 - The package is a single `astronomy` package in the `astronomy/`
-  subdirectory. The module root contains project documentation and the
-  `examples` package.
+  subdirectory for `v0.2.0`. The module root contains project documentation
+  and the `examples` package.
 - The package import path is
-  `github.com/DannyRavi/astronomy-go/astronomy`.
+  `github.com/DannyRavi/astronomy-go/astronomy` for `v0.2.0`. The published
+  `v0.1.0` release imported the package from the module root as
+  `github.com/DannyRavi/astronomy-go`.
 - Imports in the examples were updated to the package path.
 - The `go` directive remains `1.27`, the version selected in the source work.
   It was not upgraded or downgraded during migration.
@@ -226,7 +236,8 @@ provenance notes for the expected values, not runtime dependencies.
 
 ## Post-migration verification
 
-The standalone repository was checked with Go 1.27.1 on linux/amd64:
+The standalone repository was checked with Go 1.27.1 on linux/amd64 on the
+current `v0.2.0`-preparation branch:
 
 | Check | Result |
 |-------|--------|
@@ -244,8 +255,8 @@ The standalone repository was checked with Go 1.27.1 on linux/amd64:
 An external module was also created in a temporary directory with a `replace`
 directive pointing at this repository; it imported
 `github.com/DannyRavi/astronomy-go/astronomy`, built, and ran a calculation
-successfully. Actual `go get` from the public proxy will work after the
-repository is published and tagged.
+successfully. The public `v0.1.0` release used the module-root import path;
+public `go get` for the `/astronomy` path will work after `v0.2.0` is tagged.
 
 ## License and attribution
 
@@ -265,41 +276,55 @@ repository is published and tagged.
 - The PR head is the broken merge described above. It should not be used as
   the reference for the completed implementation until the branch is fixed.
 - The destination GitHub repository did not resolve publicly at extraction
-  time. The local repository is prepared with `origin` pointing at
-  `https://github.com/DannyRavi/astronomy-go.git`; creating the remote
-  repository and pushing are left to the maintainer.
+  time. It has since been created and pushed, and `v0.1.0` is published at
+  `e1c1eb5` with the module-root package layout. The migration did not create,
+  move, or delete that tag.
+- The current `main` branch is ahead of `origin/main` and prepares `v0.2.0`;
+  nothing from the layout change has been pushed.
 
 ## Release status
 
-No Git tag, GitHub release, or package publication was created. The intended
-first version is `v0.1.0`. The proposed release procedure is:
+- **`v0.1.0` is published** as an annotated tag on `origin` at
+  `e1c1eb52f456a30a5dfc1caf1e8def6a269ce650`. It exposes the package at the
+  module root: `github.com/DannyRavi/astronomy-go`.
+- The current `main` is ahead of `origin/main` and prepares **`v0.2.0`**. It
+  moves the package, tests, and test data into `astronomy/`, changing the
+  import path to `github.com/DannyRavi/astronomy-go/astronomy`. This is a
+  breaking import-path change, so it is not a patch release.
+- No `v0.2.0` tag, GitHub release, or package publication has been created.
+- The migration did not create, move, or delete the `v0.1.0` tag.
+
+The proposed `v0.2.0` release procedure is:
 
 1. Review the repository contents and this document.
-2. Create the `DannyRavi/astronomy-go` repository on GitHub.
-3. Push `main`:
+2. Confirm the published `v0.1.0` tag remains untouched. Do not retag or
+   reuse it.
+3. Push `main` with the layout change:
 
    ```bash
-   git push -u origin main
+   git push origin main
    ```
 
 4. Confirm the GitHub Actions workflow succeeds.
-5. Create and push the tag:
+5. Create and push the `v0.2.0` tag:
 
    ```bash
-   git tag -a v0.1.0 -m "Astronomy Engine for Go v0.1.0"
-   git push origin v0.1.0
+   git tag -a v0.2.0 -m "Astronomy Engine for Go v0.2.0"
+   git push origin v0.2.0
    ```
 
 6. Verify that the module resolves through the Go module proxy:
 
    ```bash
    GOPROXY=https://proxy.golang.org go list -m \
-     github.com/DannyRavi/astronomy-go@v0.1.0
+     github.com/DannyRavi/astronomy-go@v0.2.0
    ```
 
-7. Create the GitHub release from the tag using the `CHANGELOG.md` entry.
+7. Create the GitHub release from the `v0.2.0` tag using the
+   `CHANGELOG.md` entry.
 8. Confirm the package appears at
    <https://pkg.go.dev/github.com/DannyRavi/astronomy-go/astronomy>.
 
-Do not reuse any upstream Astronomy Engine tags. This repository starts its own
-version sequence at `v0.1.0`.
+Do not reuse upstream Astronomy Engine tags or the published `v0.1.0` tag.
+`v0.1.0` remains the module-root package; `v0.2.0` starts the `astronomy/`
+package layout.

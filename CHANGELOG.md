@@ -2,18 +2,47 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.0] - Unreleased
+
+Prepared from the published `v0.1.0` release. This release moves the library
+package, its tests, and its test data into the `astronomy/` subdirectory and
+changes the package import path. This is a **breaking import-path change** for
+consumers of `v0.1.0`. The public API and astronomical algorithms are
+unchanged.
+
+### Changed
+
+- The package, all test files, and the test fixtures now live under
+  `astronomy/`.
+- The package import path changes from
+  `github.com/DannyRavi/astronomy-go` to
+  `github.com/DannyRavi/astronomy-go/astronomy`.
+- Test fixtures move from the module-root `testdata/` directory to
+  `astronomy/testdata/`.
+- The examples import the new package path.
+- Documentation, README installation instructions, and release notes are
+  updated for the new layout.
+- The Go module path remains `github.com/DannyRavi/astronomy-go`.
+
+### Compatibility
+
+- `v0.1.0` import path: `github.com/DannyRavi/astronomy-go`
+- `v0.2.0` import path: `github.com/DannyRavi/astronomy-go/astronomy`
+
+Consumers upgrading from `v0.1.0` must update their import paths. No exported
+identifier, function signature, or numerical behavior changed.
+
 ## [0.1.0] - 2026-12-07
 
-Initial independent release, prepared from the final tested state of the Go
-implementation. The `v0.1.0` tag has not been created yet.
+First published release. Tagged on GitHub as `v0.1.0` at commit `e1c1eb5`.
+The package is at the module root and is imported as
+`github.com/DannyRavi/astronomy-go`.
 
 ### Added
 
 - Standalone Go module at `github.com/DannyRavi/astronomy-go`.
-- Pure-Go astronomy library, importable as
-  `github.com/DannyRavi/astronomy-go/astronomy`, covering time, positions,
-  coordinate systems, observers, phenomena, gravity simulation, and
-  user-defined stars.
+- Pure-Go astronomy library covering time, positions, coordinate systems,
+  observers, phenomena, gravity simulation, and user-defined stars.
 - Self-contained unit tests, including the JPL Horizons galactic-coordinate
   fixture and the atmosphere reference data.
 - Benchmarks for the main calculation paths.
@@ -26,14 +55,9 @@ implementation. The `v0.1.0` tag has not been created yet.
 
 - Module path changed from `github.com/cosinekitty/astronomy/source/golang`
   to `github.com/DannyRavi/astronomy-go`.
-- The public package now lives in the `astronomy/` subdirectory and is
-  imported as `github.com/DannyRavi/astronomy-go/astronomy`.
-- Test files and test data live beside the package in `astronomy/`, keeping
-  the internal test suite in the same directory as the implementation.
-- Test fixtures moved from the upstream `generate/` tree into
-  `astronomy/testdata/`.
-- Demo programs moved from `demo/golang/` to `examples/` and now import the
-  `github.com/DannyRavi/astronomy-go/astronomy` package.
+- Test fixtures moved from the upstream `generate/` tree into the module-root
+  `testdata/` directory.
+- Demo programs moved from `demo/golang/` to `examples/`.
 
 ### Removed
 

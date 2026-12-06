@@ -14,8 +14,14 @@ development and release management.
 
 ## Project status
 
-This is a **pre-release `v0.1.0`** distribution. The code is mature enough for
-evaluation and use, but the public API may still change before `v1.0.0`.
+`v0.1.0` is published and exposes the package at the module root:
+`github.com/DannyRavi/astronomy-go`.
+
+This branch prepares **`v0.2.0`**. It moves the library, tests, and test data
+into the `astronomy/` subdirectory, changing the package import path to
+`github.com/DannyRavi/astronomy-go/astronomy`. This is a **breaking
+import-path change** relative to `v0.1.0`; the public API and astronomical
+algorithms are unchanged. `v0.2.0` has not been tagged yet.
 
 The repository is based on the final tested state of the Go implementation
 (commit `5b609c96` of the source fork) and passes its complete Go test suite.
@@ -101,9 +107,15 @@ completion.
 
 ## Installation
 
+For the upcoming `v0.2.0` layout, after `v0.2.0` is tagged:
+
 ```bash
 go get github.com/DannyRavi/astronomy-go/astronomy
 ```
+
+`v0.1.0`, the currently published release, imports the package from the module
+root as `github.com/DannyRavi/astronomy-go`. The `v0.2.0` release changes the
+import path; update imports when upgrading.
 
 The module root contains the examples and project documentation; the library
 itself is the `astronomy` package in the `astronomy/` subdirectory. The package
@@ -113,11 +125,11 @@ name is `astronomy`:
 import "github.com/DannyRavi/astronomy-go/astronomy"
 ```
 
-Until the first tagged release is published, you can point a `replace`
-directive at a local checkout:
+Until `v0.2.0` is tagged, you can point a `replace` directive at a local
+checkout:
 
 ```go
-require github.com/DannyRavi/astronomy-go v0.0.0
+require github.com/DannyRavi/astronomy-go v0.2.0
 
 replace github.com/DannyRavi/astronomy-go => /path/to/astronomy-go
 ```
@@ -202,6 +214,7 @@ formatting.
 ## API documentation
 
 - [pkg.go.dev reference](https://pkg.go.dev/github.com/DannyRavi/astronomy-go/astronomy)
+  (populated after `v0.2.0` is tagged)
 - Local documentation: `go doc github.com/DannyRavi/astronomy-go/astronomy`
 - The package and every exported identifier are documented with Go doc
   comments in [astronomy/astronomy.go](astronomy/astronomy.go).
